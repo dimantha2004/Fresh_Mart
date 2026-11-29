@@ -13,6 +13,16 @@ public class Administrator extends User {
         this.username = Validator.requireText(username, "Username").toLowerCase();
     }
 
+    private Administrator(String username, String fullName, String storedHash, boolean restoring) {
+        super(fullName, storedHash, restoring);
+        this.username = username;
+    }
+
+    /** Rebuilds a saved administrator. Used by the storage layer only. */
+    public static Administrator restore(String username, String fullName, String storedHash) {
+        return new Administrator(username, fullName, storedHash, true);
+    }
+
     @Override
     public String getId() { return username; }
 

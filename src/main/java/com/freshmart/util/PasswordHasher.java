@@ -12,7 +12,7 @@ import java.util.Base64;
  * Plain-text passwords are never kept in memory longer than the login call or written to disk.
  */
 public final class PasswordHasher {
-    private static final int ITERATIONS = 120_000;
+    private static final int ITERATIONS = 600_000;
     private static final int KEY_BITS = 256;
     private static final SecureRandom RANDOM = new SecureRandom();
 

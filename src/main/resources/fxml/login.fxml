@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import com.freshmart.ui.PasswordInput?>
+
+<!-- Right-hand side of the sign-in screen; the green brand panel is provided by AuthLayout. -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.freshmart.ui.auth.LoginController"
+      styleClass="login-form" alignment="CENTER_LEFT">
+
+    <Label text="Welcome back" styleClass="page-title"/>
+    <Label text="Sign in to continue" styleClass="page-subtitle"/>
+
+    <HBox spacing="6">
+        <padding><Insets top="10" bottom="4"/></padding>
+        <fx:define><ToggleGroup fx:id="roleGroup"/></fx:define>
+        <ToggleButton fx:id="customerRole" text="Customer" toggleGroup="$roleGroup" selected="true" styleClass="role-toggle"/>
+        <ToggleButton fx:id="adminRole" text="Administrator" toggleGroup="$roleGroup" styleClass="role-toggle"/>
+    </HBox>
+
+    <Label fx:id="identifierLabel" text="EMAIL ADDRESS" styleClass="field-label"/>
+    <TextField fx:id="identifierField" promptText="you@example.com" onAction="#onLogin"/>
+    <Label text="PASSWORD" styleClass="field-label"/>
+    <!-- Enter in this field triggers the default "Sign in" button -->
+    <PasswordInput fx:id="passwordField" promptText="Your password"/>
+
+    <Label fx:id="errorLabel" styleClass="error-text" wrapText="true" managed="false" visible="false"/>
+
+    <Button text="Sign in" styleClass="primary" maxWidth="Infinity" onAction="#onLogin" defaultButton="true"/>
+
+    <HBox fx:id="registerBox" spacing="4" alignment="CENTER_LEFT">
+        <Label text="New to FreshMart?" styleClass="muted"/>
+        <Hyperlink text="Create a customer account" styleClass="link" onAction="#onRegister"/>
+    </HBox>
+
+</VBox>
