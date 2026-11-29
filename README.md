@@ -8,51 +8,56 @@ cancel eligible orders and receive invoices. Administrators manage products, sto
 
 * JDK 21
 * Maven 3.9+ (IntelliJ IDEA's bundled Maven is fine)
-* No database server: data is stored in a local file
+* MySQL 8.0 server running locally
+
+## Database setup
+
+1. Copy `db.properties.example` to `db.properties` and enter your MySQL password. Git ignores `db.properties`.
+2. Run the application. It creates the `freshmart` database and its tables (`src/main/resources/db/schema.sql`).
+3. For a new database only: close the application, run `src/main/resources/db/create-admin.sql` in MySQL once,
+   then add products as the administrator. Customers register from the login screen.
+
+Product pictures are saved in the `product-images/` folder. Their paths are stored in `products.image_path`.
+To reset, drop the `freshmart` database and delete `product-images/`.
+
+Run one copy of the application at a time. Each save rewrites the tables, so edits made in MySQL while the
+application is open can be overwritten.
 
 ## Running
 
-**IntelliJ IDEA**
-1. *File → Open* and choose this `FreshMart` folder (the one containing `pom.xml`). Let IntelliJ import the Maven project.
-2. Run `src/main/java/com/freshmart/Launcher.java` (right-click → *Run 'Launcher.main()'*).
-   Use `Launcher`, not `FreshMartApp`. Launching an `Application` subclass directly from the classpath
-   fails with "JavaFX runtime components are missing".
+**IntelliJ IDEA:** open this folder, then run `src/main/java/com/freshmart/Launcher.java`.
+Use `Launcher`, not `FreshMartApp`.
 
-**Command line**
+**Command line:**
 ```
 mvn javafx:run
 ```
 
-## Demo accounts (created on first launch)
+## First sign-in
 
-| Role | Login | Password |
-|---|---|---|
-| Administrator | `admin` | `Admin@123` |
-| Customer | `nimal@example.com` | `Customer@123` |
-| Customer | `kavindi@example.com` | `Customer@123` |
+After `create-admin.sql`: administrator `admin` / `Admin@123`.
 
-The login screen shows the demo credentials for the selected role.
+## Design patterns
 
-## Data
-
-* Everything is saved to `data/freshmart.dat`, relative to the working directory (the project folder
-  when run from IntelliJ or Maven).
-* On first launch the file is created and filled with 24 products, 2 customers and 3 orders. Delivery
-  dates are based on the launch day.
-* **To reset**, close the app and delete the `data` folder. It is recreated on the next launch.
-* A different file can be used with `-Dfreshmart.data=path/to/file.dat`.
+| Pattern | Where |
+|---|---|
+| Builder | `model/OrderBuilder` |
+| Observer | `notification/` |
+| Strategy | `pricing/` |
+| State | `model/state/` |
+| Decorator | `billing/` |
 
 ## Tests
 
 ```
 mvn test
 ```
-72 automated test executions (JUnit 5): billing, orders, customers, products/inventory, search/sort
-algorithms and persistence. Test cases and results are in [`docs/TEST_CASES.md`](docs/TEST_CASES.md).
+107 JUnit tests. The four in `MySqlStorageTest` use the database `freshmart_test`, which they **drop and recreate**.
+They are skipped if MySQL cannot be reached. Test cases and results: `docs/TEST_CASES.md` (in the submission ZIP).
 
-**GUI walkthrough and screenshots**: `ScreenshotTour` drives the real application through 23 scripted
-checks and saves 35 screenshots to `docs/screenshots/`. It uses a temporary data file, so it never
-touches `data/`. To run it in IntelliJ, right-click `src/test/java/com/freshmart/ScreenshotTour.java` → *Run*.
+`ScreenshotTour` (under `src/test`) drives the real application and, when run, saves 46 screenshots to `docs/screenshots/`.
+It drops and uses the database `freshmart_tour`, never `freshmart`. `CodeShots` renders the code images used in
+the report. `docs/report/figures/make_flowchart.py` draws the flowchart (needs Python with Pillow).
 
 ## UML class diagrams
 
@@ -64,17 +69,17 @@ powershell -ExecutionPolicy Bypass -File docs\uml\render.ps1 -StudentId K1234567
 
 ## Documentation
 
-* [`docs/DESIGN.md`](docs/DESIGN.md) – assumptions (including how mixed-category orders are billed), architecture, OOP / data-structure / algorithm mapping, requirement traceability, compliance checklist, known limitations
-* [`docs/TEST_CASES.md`](docs/TEST_CASES.md) – full test case tables with actual results
-* [`docs/AI_USE_RECORD.md`](docs/AI_USE_RECORD.md) – factual record of AI assistance, to help write the GAI acknowledgement
+The `docs/` folder is in the submission ZIP, not in the Git repository.
+
+* `docs/TEST_CASES.md` - test cases and results
+* `docs/AI_USE_RECORD.md` - record of AI assistance
+* `docs/uml/` - class diagrams (`powershell -ExecutionPolicy Bypass -File docs\uml\render.ps1 -StudentId 00358842`)
 
 ## Project layout
 
 ```
-src/main/java/com/freshmart/   model, repository, service, algorithm, exception, util, ui
-src/main/resources/            fxml/ (login, register), css/freshmart.css
-src/test/java/com/freshmart/   JUnit tests + ScreenshotTour
-docs/                          design notes, test cases, UML, screenshots
+src/main/java/com/freshmart/   model, pricing, billing, notification, service, repository, algorithm, exception, util, ui
+src/main/resources/            db/schema.sql, fxml/, css/, images/products/
+src/test/java/com/freshmart/   JUnit tests, ScreenshotTour, CodeShots
+docs/                          test cases, UML, AI-use record, flowchart script (the report is submitted separately)
 ```
-
-When zipping for submission, leave out `target/` (build output) and `data/` (local runtime data).

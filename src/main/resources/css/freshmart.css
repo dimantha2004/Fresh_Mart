@@ -1,0 +1,185 @@
+/* FreshMart theme: brand green, light neutral surfaces, amber for low stock, red for errors/cancel. */
+.root {
+    -fm-green: #2e7d32;
+    -fm-green-dark: #1b5e20;
+    -fm-green-soft: #e8f3ea;
+    -fm-bg: #f4f6f5;
+    -fm-surface: #ffffff;
+    -fm-border: #e1e6e3;
+    -fm-text: #1f2a24;
+    -fm-muted: #66736b;
+    -fm-amber: #b26a00;
+    -fm-amber-soft: #fff3dc;
+    -fm-red: #c62828;
+    -fm-red-soft: #fdecec;
+    -fm-blue: #1e5fa8;
+    -fm-blue-soft: #e7f0fb;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: -fm-bg;
+    -fx-text-fill: -fm-text;
+}
+
+/* ---------- Typography ---------- */
+.page-title { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: -fm-text; }
+.page-subtitle { -fx-font-size: 13px; -fx-text-fill: -fm-muted; }
+.section-title { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -fm-text; }
+.muted { -fx-text-fill: -fm-muted; }
+.small { -fx-font-size: 11.5px; }
+.strong { -fx-font-weight: bold; }
+.error-text { -fx-text-fill: -fm-red; -fx-font-weight: bold; }
+.success-text { -fx-text-fill: -fm-green; -fx-font-weight: bold; }
+.hint-box { -fx-background-color: -fm-green-soft; -fx-background-radius: 8; -fx-padding: 10 12; -fx-text-fill: -fm-green-dark; }
+.warning-box { -fx-background-color: -fm-amber-soft; -fx-background-radius: 8; -fx-padding: 10 12; -fx-text-fill: -fm-amber; }
+
+/* ---------- Cards ---------- */
+.card {
+    -fx-background-color: -fm-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -fm-border;
+    -fx-border-radius: 12;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, rgba(20, 40, 30, 0.06), 10, 0, 0, 2);
+}
+.stat-card { -fx-padding: 14 18; -fx-cursor: hand; }
+.stat-card:hover { -fx-border-color: -fm-green; }
+.stat-value { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: -fm-text; }
+.stat-label { -fx-text-fill: -fm-muted; -fx-font-size: 12px; }
+.stat-accent { -fx-pref-width: 4; -fx-background-radius: 4; -fx-background-color: -fm-green; }
+.stat-accent.warning { -fx-background-color: #f0a020; }
+.stat-accent.danger { -fx-background-color: -fm-red; }
+.stat-accent.info { -fx-background-color: -fm-blue; }
+
+/* ---------- Sidebar ---------- */
+.sidebar { -fx-background-color: -fm-green-dark; -fx-padding: 22 14; -fx-pref-width: 230; -fx-spacing: 4; }
+.brand { -fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: white; }
+.brand-mark { -fx-fill: #8bd48f; }
+.brand-sub { -fx-text-fill: #a9d3ab; -fx-font-size: 11.5px; }
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #dcefdc;
+    -fx-font-size: 13.5px;
+    -fx-alignment: center-left;
+    -fx-padding: 10 14;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.nav-button:hover { -fx-background-color: rgba(255, 255, 255, 0.08); }
+.nav-button:selected { -fx-background-color: rgba(255, 255, 255, 0.16); -fx-text-fill: white; -fx-font-weight: bold; }
+.user-box { -fx-background-color: rgba(0, 0, 0, 0.18); -fx-background-radius: 10; -fx-padding: 12; -fx-spacing: 2; }
+.user-name { -fx-text-fill: white; -fx-font-weight: bold; }
+.user-role { -fx-text-fill: #a9d3ab; -fx-font-size: 11.5px; }
+.content { -fx-padding: 24 28; }
+
+/* ---------- Buttons ---------- */
+.button { -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand; -fx-font-size: 13px; }
+.button.primary { -fx-background-color: -fm-green; -fx-text-fill: white; -fx-font-weight: bold; }
+.button.primary:hover { -fx-background-color: -fm-green-dark; }
+.button.secondary { -fx-background-color: white; -fx-border-color: -fm-border; -fx-border-radius: 8; -fx-text-fill: -fm-text; }
+.button.secondary:hover { -fx-border-color: -fm-green; -fx-text-fill: -fm-green-dark; }
+.button.danger { -fx-background-color: white; -fx-border-color: #e9b3b3; -fx-border-radius: 8; -fx-text-fill: -fm-red; }
+.button.danger:hover { -fx-background-color: -fm-red-soft; }
+.button.logout { -fx-background-color: transparent; -fx-text-fill: #dcefdc; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 8; }
+.button.logout:hover { -fx-background-color: rgba(255,255,255,0.08); }
+.button:disabled { -fx-opacity: 0.45; }
+.link { -fx-text-fill: -fm-green; -fx-border-color: transparent; -fx-underline: false; }
+.link:hover { -fx-underline: true; }
+
+.chip {
+    -fx-background-color: white; -fx-border-color: -fm-border; -fx-border-radius: 16; -fx-background-radius: 16;
+    -fx-padding: 6 14; -fx-cursor: hand; -fx-text-fill: -fm-text;
+}
+.chip:selected { -fx-background-color: -fm-green; -fx-border-color: -fm-green; -fx-text-fill: white; }
+.role-toggle { -fx-background-color: -fm-bg; -fx-background-radius: 8; -fx-padding: 8 18; -fx-cursor: hand; -fx-text-fill: -fm-muted; }
+.role-toggle:selected { -fx-background-color: -fm-green; -fx-text-fill: white; -fx-font-weight: bold; }
+
+/* ---------- Inputs ---------- */
+.text-field, .password-field, .text-area, .combo-box, .date-picker, .spinner {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+.text-field, .password-field, .combo-box, .date-picker > .text-field {
+    -fx-background-color: white;
+    -fx-border-color: #cfd8d2;
+    -fx-padding: 7 10;
+}
+.text-field:focused, .password-field:focused { -fx-border-color: -fm-green; }
+.combo-box { -fx-padding: 1 2; }
+/* Password field with show/hide eye button: keep typed text clear of the icon. */
+.password-input > .text-field { -fx-padding: 7 40 7 10; }
+.eye-button {
+    -fx-background-color: transparent;
+    -fx-padding: 6 12 6 8;
+    -fx-cursor: hand;
+}
+.eye-button:hover { -fx-background-color: rgba(46, 125, 50, 0.08); -fx-background-radius: 6; }
+.field-label { -fx-text-fill: -fm-muted; -fx-font-size: 12px; -fx-font-weight: bold; }
+
+/* ---------- Tables ---------- */
+.table-view { -fx-background-color: white; -fx-border-color: -fm-border; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 0; }
+.table-view .column-header-background { -fx-background-color: #f7faf8; -fx-background-radius: 10 10 0 0; }
+.table-view .column-header { -fx-background-color: transparent; -fx-border-color: transparent transparent -fm-border transparent; -fx-padding: 6 4; }
+.table-view .column-header .label { -fx-text-fill: -fm-muted; -fx-font-weight: bold; -fx-alignment: center-left; }
+.table-row-cell { -fx-cell-size: 36px; -fx-background-color: white; -fx-border-color: transparent transparent #eef2ef transparent; }
+.table-row-cell:hover { -fx-background-color: #f3f8f4; }
+.table-row-cell:selected { -fx-background-color: -fm-green-soft; }
+.table-row-cell:selected .text { -fx-fill: -fm-text; }
+.table-view:focused { -fx-background-insets: 0; }
+.empty-state { -fx-text-fill: -fm-muted; -fx-font-size: 13.5px; }
+
+/* ---------- Badges ---------- */
+.badge { -fx-background-radius: 12; -fx-padding: 3 10; -fx-font-size: 11.5px; -fx-font-weight: bold; }
+.badge-success { -fx-background-color: -fm-green-soft; -fx-text-fill: -fm-green-dark; }
+.badge-warning { -fx-background-color: -fm-amber-soft; -fx-text-fill: -fm-amber; }
+.badge-danger { -fx-background-color: -fm-red-soft; -fx-text-fill: -fm-red; }
+.badge-info { -fx-background-color: -fm-blue-soft; -fx-text-fill: -fm-blue; }
+.badge-neutral { -fx-background-color: #eceff1; -fx-text-fill: #455a64; }
+
+/* ---------- Product cards (shop) ---------- */
+.product-card { -fx-pref-width: 230; -fx-spacing: 8; -fx-padding: 16; }
+.product-card:hover { -fx-border-color: -fm-green; }
+.product-name { -fx-font-size: 14.5px; -fx-font-weight: bold; -fx-wrap-text: true; }
+.product-price { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: -fm-green-dark; }
+.category-tile { -fx-cursor: hand; -fx-spacing: 6; -fx-pref-width: 240; }
+.category-tile:hover { -fx-border-color: -fm-green; }
+
+/* ---------- Login ---------- */
+.login-brand-panel { -fx-background-color: linear-gradient(to bottom right, #2e7d32, #174d1a); }
+.login-brand-title { -fx-font-size: 40px; -fx-font-weight: bold; -fx-text-fill: white; }
+.login-brand-text { -fx-font-size: 15px; -fx-text-fill: #d7ecd8; -fx-wrap-text: true; }
+.login-feature { -fx-text-fill: #e8f5e9; -fx-font-size: 13.5px; }
+.login-form { -fx-background-color: white; -fx-padding: 40 56; -fx-spacing: 12; }
+.auth-form-holder { -fx-background-color: white; }
+/* Product picture area on shop cards, tinted by category. */
+.product-image { -fx-background-radius: 12; -fx-min-height: 120; -fx-pref-height: 120; -fx-max-height: 120; }
+.image-preview { -fx-background-color: #f4f6f5; -fx-background-radius: 10; -fx-border-color: #e1e6e3; -fx-border-radius: 10; }
+.cat-vegetables { -fx-background-color: #eaf5ea; }
+.cat-fruits { -fx-background-color: #fff3e3; }
+.cat-dairy { -fx-background-color: #e8f1fb; }
+.cat-household_essentials { -fx-background-color: #f0ecf8; }
+
+/* ---------- Invoice ---------- */
+.invoice { -fx-background-color: white; -fx-padding: 28; -fx-spacing: 16; }
+.invoice-title { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: -fm-green-dark; }
+.invoice-head { -fx-text-fill: -fm-muted; -fx-font-size: 11.5px; -fx-font-weight: bold; }
+.invoice-grid { -fx-hgap: 14; -fx-vgap: 6; }
+.invoice-total { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: -fm-green-dark; }
+.separator .line { -fx-border-color: -fm-border; }
+
+/* -fx-background must stay a light colour: JavaFX derives the default text colour from it
+   (a transparent value makes every label inside a ScrollPane render white). */
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: transparent; -fx-background: -fm-bg; }
+
+/* ---------- Charts ---------- */
+.chart-bar { -fx-bar-fill: -fm-green; -fx-background-radius: 4 4 0 0; }
+.chart-plot-background { -fx-background-color: transparent; }
+/* The stock chart card stands out from the plain white cards with a soft green-to-blue tint. */
+.card.chart-card {
+    -fx-background-color: linear-gradient(to bottom right, #eef8ef, #e8f1fb);
+    -fx-border-color: #cfe3d3;
+}
+.chart-card .section-title { -fx-text-fill: #1b5e20; }
+.chart-card .chart-horizontal-grid-lines, .chart-card .chart-vertical-grid-lines { -fx-stroke: rgba(30, 95, 168, 0.12); }
+.axis { -fx-tick-label-fill: -fm-muted; }
+.dialog-pane { -fx-background-color: white; }
+.dialog-pane > .button-bar .button { -fx-min-width: 90; }

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import com.freshmart.ui.PasswordInput?>
+
+<!-- Registration form, shown in place of the login form on the same screen (see AuthLayout). -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.freshmart.ui.auth.RegisterController"
+      styleClass="login-form" alignment="CENTER_LEFT">
+
+    <Label text="Create your account" styleClass="page-title"/>
+    <Label text="All fields are required. Your NIC and email address must not already be registered."
+           styleClass="page-subtitle" wrapText="true"/>
+
+    <GridPane hgap="14" vgap="6">
+        <padding><Insets top="8"/></padding>
+        <columnConstraints>
+            <ColumnConstraints percentWidth="50"/>
+            <ColumnConstraints percentWidth="50"/>
+        </columnConstraints>
+
+        <Label text="NIC" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="nicField" promptText="200012345678 or 991234567V" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <Label text="FULL NAME" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <TextField fx:id="nameField" promptText="e.g. Nimal Perera" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="CONTACT NUMBER" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="phoneField" promptText="0771234567" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <Label text="EMAIL ADDRESS" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <TextField fx:id="emailField" promptText="you@example.com" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="DELIVERY ADDRESS" styleClass="field-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextArea fx:id="addressField" promptText="House number, street, city" prefRowCount="2" wrapText="true"
+                  GridPane.rowIndex="5" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+
+        <Label text="PASSWORD" styleClass="field-label" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <PasswordInput fx:id="passwordField" promptText="8+ characters, letters and digits" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <Label text="CONFIRM PASSWORD" styleClass="field-label" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+        <PasswordInput fx:id="confirmField" promptText="Repeat password" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label fx:id="errorLabel" styleClass="error-text" wrapText="true" managed="false" visible="false"/>
+
+    <Button text="Create account" styleClass="primary" maxWidth="Infinity" onAction="#onRegister" defaultButton="true"/>
+
+    <HBox spacing="4" alignment="CENTER_LEFT">
+        <Label text="Already have an account?" styleClass="muted"/>
+        <Hyperlink text="Sign in" styleClass="link" onAction="#onBack"/>
+    </HBox>
+</VBox>

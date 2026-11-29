@@ -24,6 +24,21 @@ public class Customer extends User {
         setEmail(email);
     }
 
+    private Customer(String nic, String fullName, String contactNumber, String deliveryAddress,
+                     String email, String storedHash, boolean restoring) {
+        super(fullName, storedHash, restoring);
+        this.nic = Validator.nic(nic);
+        setContactNumber(contactNumber);
+        setDeliveryAddress(deliveryAddress);
+        setEmail(email);
+    }
+
+    /** Rebuilds a saved customer. Used by the storage layer only. */
+    public static Customer restore(String nic, String fullName, String contactNumber, String deliveryAddress,
+                                   String email, String storedHash) {
+        return new Customer(nic, fullName, contactNumber, deliveryAddress, email, storedHash, true);
+    }
+
     /** Customers are stored under their NIC, which never changes. */
     @Override
     public String getId() { return nic; }

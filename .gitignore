@@ -4,6 +4,10 @@ target/
 # Local runtime data (created on first launch: data file + uploaded product images)
 data/
 
+# MySQL password and uploaded product pictures
+db.properties
+product-images/
+
 # IDE files
 .idea/
 *.iml

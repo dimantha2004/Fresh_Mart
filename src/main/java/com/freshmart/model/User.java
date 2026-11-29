@@ -21,6 +21,15 @@ public abstract class User implements Identifiable, Serializable {
         changePassword(plainPassword);
     }
 
+    /** For rebuilding a saved user: takes the stored hash, so no plain password is needed. */
+    protected User(String fullName, String storedHash, boolean restoring) {
+        setFullName(fullName);
+        this.passwordHash = storedHash;
+    }
+
+    /** The salted hash, for saving. The plain password is never kept. */
+    public String getPasswordHash() { return passwordHash; }
+
     /** The value typed into the login form to identify this user. */
     public abstract String getLoginId();
 
