@@ -1,6 +1,6 @@
 package com.freshmart.model;
 
-/** Stock status is derived from the quantity so the two can never contradict each other. */
+/** Stock status normally follows the quantity; an administrator may also set it (see Product). */
 public enum StockStatus {
     IN_STOCK("In Stock"),
     LOW_STOCK("Low Stock"),
@@ -19,8 +19,8 @@ public enum StockStatus {
         return IN_STOCK;
     }
 
-    /** A product can be ordered while any units remain (In Stock or Low Stock). */
-    public boolean isOrderable() { return this != OUT_OF_STOCK; }
+    /** The brief allows an order only when every selected product is In Stock. */
+    public boolean isOrderable() { return this == IN_STOCK; }
 
     @Override
     public String toString() { return displayName; }
