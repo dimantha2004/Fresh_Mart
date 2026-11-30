@@ -3,7 +3,6 @@ package com.freshmart.model.state;
 import com.freshmart.model.OrderStatus;
 import java.util.Optional;
 
-/** Initial state. The order can be confirmed or cancelled. */
 public record PlacedState() implements OrderState {
     @Override
     public OrderStatus status() { return OrderStatus.PLACED; }

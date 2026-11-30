@@ -13,7 +13,6 @@ import javafx.scene.layout.VBox;
 
 import java.util.List;
 
-/** The customer's order history with order details/invoice and cancellation of eligible orders. */
 public class OrderHistoryView extends VBox {
     private final Services s;
     private final CustomerSession session;

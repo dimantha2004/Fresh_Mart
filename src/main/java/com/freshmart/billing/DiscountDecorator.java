@@ -5,7 +5,6 @@ import com.freshmart.pricing.PricingCatalogue;
 
 import java.math.BigDecimal;
 
-/** Step 2: takes off the category discounts when the product total is more than LKR 10,000. */
 public class DiscountDecorator extends BillDecorator {
     private final PricingCatalogue pricing;
 

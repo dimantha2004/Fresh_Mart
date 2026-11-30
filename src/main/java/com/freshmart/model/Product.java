@@ -9,10 +9,6 @@ import com.freshmart.util.Validator;
 import java.io.Serializable;
 import java.math.BigDecimal;
 
-/**
- * A product in the FreshMart catalogue. The stock status is not stored: it is calculated from
- * the stock quantity every time it is read, so it is always consistent with the real stock.
- */
 public class Product implements Identifiable, Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -21,9 +17,8 @@ public class Product implements Identifiable, Serializable {
     private Category category;
     private BigDecimal unitPrice;
     private int stockQuantity;
-    /** A status set by the administrator, or null to follow the quantity. */
+    /** null means the status follows the quantity */
     private StockStatus statusOverride;
-    /** Where the uploaded picture is, for example product-images/V001.jpg, or null if there is none. */
     private String imagePath;
 
     public Product(String productId, String name, Category category, BigDecimal unitPrice, int stockQuantity) {
@@ -45,10 +40,7 @@ public class Product implements Identifiable, Serializable {
 
     public void setImagePath(String imagePath) { this.imagePath = imagePath; }
 
-    /**
-     * Sets the status by hand, for example to withdraw damaged stock from sale. It stays until the
-     * quantity next changes through an edit or an order. A product with no units is always Out of Stock.
-     */
+    /** A manual status lasts until the quantity changes. */
     public void setStockStatus(StockStatus status) {
         if (status == null) throw new ValidationException("Stock status is required.");
         if (stockQuantity == 0 && status != StockStatus.OUT_OF_STOCK) {
@@ -57,7 +49,6 @@ public class Product implements Identifiable, Serializable {
         statusOverride = status == StockStatus.forQuantity(stockQuantity) ? null : status;
     }
 
-    /** Removes units when an order is placed. Fails without changing anything if stock is short. */
     public void reduceStock(int quantity) {
         if (quantity <= 0) throw new ValidationException("Quantity must be at least 1.");
         if (quantity > stockQuantity) throw new InsufficientStockException(name, quantity, stockQuantity);
@@ -65,7 +56,6 @@ public class Product implements Identifiable, Serializable {
         statusOverride = null;
     }
 
-    /** Puts units back when an eligible order is cancelled. */
     public void restoreStock(int quantity) {
         if (quantity <= 0) throw new ValidationException("Quantity must be at least 1.");
         stockQuantity += quantity;

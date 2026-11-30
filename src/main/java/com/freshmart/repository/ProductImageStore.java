@@ -11,28 +11,21 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 
-/**
- * Keeps product pictures as files in the product-images folder, named after the product ID. The
- * database stores each picture's relative path (products.image_path), not the picture itself.
- */
 public class ProductImageStore {
     public static final long MAX_BYTES = 5L * 1024 * 1024;
-    /** "jfif" is a JPEG under another name; browsers often save downloaded images with it. */
     private static final List<String> EXTENSIONS = List.of("jpg", "jpeg", "jfif", "png");
 
     private final Path folder;
 
     public ProductImageStore(Path folder) { this.folder = folder; }
 
-    /** The file for a stored image path, if the path is set and the file exists. */
     public Optional<Path> resolve(String imagePath) {
         if (imagePath == null || imagePath.isBlank()) return Optional.empty();
-        // Only the file name is used, so a stored path can never point outside the image folder.
+        // use only the file name, so the path stays inside the image folder
         Path file = folder.resolve(Path.of(imagePath).getFileName().toString());
         return Files.isRegularFile(file) ? Optional.of(file) : Optional.empty();
     }
 
-    /** Checks type and size so a bad file is rejected before anything is saved. */
     public static void validate(Path source) {
         if (source == null || !Files.isRegularFile(source)) throw new ValidationException("The selected image file was not found.");
         if (!EXTENSIONS.contains(extensionOf(source))) throw new ValidationException("Product image must be a JPG, JFIF or PNG file.");
@@ -43,7 +36,6 @@ public class ProductImageStore {
         }
     }
 
-    /** Copies the image into the folder, replacing any previous one, and returns the path to store. */
     public String save(String productId, Path source) {
         validate(source);
         try (InputStream in = Files.newInputStream(source)) {
@@ -53,12 +45,11 @@ public class ProductImageStore {
         }
     }
 
-    /** Writes an image that comes with the application, such as a sample product photo. */
     public String save(String productId, InputStream image, String extension) {
         try {
             byte[] bytes = image.readAllBytes(); // read first: the source may be the file being replaced
             Files.createDirectories(folder);
-            delete(productId); // the old image may have a different extension
+            delete(productId);
             String name = productId + "." + extension;
             Files.write(folder.resolve(name), bytes);
             return folder.getFileName() + "/" + name;

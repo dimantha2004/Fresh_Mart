@@ -23,10 +23,7 @@ import java.sql.Statement;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
-/**
- * Runs against a real MySQL server using a separate database, freshmart_test, which is dropped
- * before each test. The tests are skipped if no server accepts the db.properties login.
- */
+/** Uses the freshmart_test database. Skipped if MySQL is not available. */
 class MySqlStorageTest {
     @TempDir Path dir;
     private final DatabaseConfig config = DatabaseConfig.load().withSchema("freshmart_test");

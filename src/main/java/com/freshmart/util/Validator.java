@@ -4,13 +4,12 @@ import com.freshmart.exception.ValidationException;
 
 import java.util.regex.Pattern;
 
-/** Field-level validation rules shared by the model classes and services. */
 public final class Validator {
 
-    // Sri Lankan NIC: old format is 9 digits + V/X, new format is 12 digits.
+    // NIC: 9 digits + V/X, or 12 digits
     private static final Pattern NIC = Pattern.compile("^(\\d{9}[VvXx]|\\d{12})$");
     private static final Pattern EMAIL = Pattern.compile("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$");
-    // Sri Lankan phone number: 0XXXXXXXXX or +94XXXXXXXXX.
+    // Phone: 0XXXXXXXXX or +94XXXXXXXXX
     private static final Pattern PHONE = Pattern.compile("^(0|\\+94)\\d{9}$");
 
     private Validator() { }
@@ -52,7 +51,6 @@ public final class Validator {
         return name;
     }
 
-    /** Passwords need 8+ characters with at least one letter and one digit. */
     public static String password(String value) {
         if (value == null || value.length() < 8
                 || !value.chars().anyMatch(Character::isLetter)

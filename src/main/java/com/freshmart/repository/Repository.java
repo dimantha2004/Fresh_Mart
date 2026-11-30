@@ -7,11 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/**
- * A generic in-memory collection of entities keyed by ID. A LinkedHashMap gives O(1) lookup,
- * insert and delete by ID while remembering insertion order (e.g. orders stay chronological).
- * Callers get copies of the contents, never the map itself, so they cannot bypass the services.
- */
 public class Repository<T extends Identifiable> implements Serializable {
     private static final long serialVersionUID = 1L;
 

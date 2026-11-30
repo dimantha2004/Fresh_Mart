@@ -12,7 +12,6 @@ import javafx.scene.control.TextField;
 
 import java.io.UncheckedIOException;
 
-/** Customer registration. Field rules live in Validator/CustomerService; this class only collects input. */
 public class RegisterController {
     @FXML private TextField nicField;
     @FXML private TextField nameField;
@@ -29,7 +28,7 @@ public class RegisterController {
 
     @FXML
     private void onRegister() {
-        errorLabel.setVisible(false); // an error from an earlier attempt must not stay behind the success message
+        errorLabel.setVisible(false);
         errorLabel.setManaged(false);
         try {
             if (!passwordField.getText().equals(confirmField.getText())) {

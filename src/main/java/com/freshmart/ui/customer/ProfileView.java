@@ -15,7 +15,6 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
-/** Lets a customer maintain their account details and change their password. */
 public class ProfileView extends VBox {
 
     public ProfileView(Services s, CustomerSession session) {

@@ -15,7 +15,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** Registered customers and, for the selected customer, their orders. */
 public class CustomersView extends VBox {
     private final Services s;
     private final TextField search = new TextField();
@@ -52,7 +51,6 @@ public class CustomersView extends VBox {
         refresh();
     }
 
-    /** Linear filter across the text fields an administrator is likely to search by. */
     private void refresh() {
         String q = search.getText() == null ? "" : search.getText().trim().toLowerCase(Locale.ROOT);
         List<Customer> matches = new ArrayList<>();

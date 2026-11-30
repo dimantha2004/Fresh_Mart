@@ -23,9 +23,8 @@ import java.io.UncheckedIOException;
 import java.nio.file.Path;
 import java.time.Clock;
 
-/** JavaFX entry point: connects to MySQL and switches between screens. */
+/** JavaFX entry point. */
 public class FreshMartApp extends Application {
-    /** Folder for product pictures. Their paths are saved in the database. */
     public static final Path IMAGE_FOLDER = Path.of(System.getProperty("freshmart.images", "product-images"));
 
     private Stage stage;
@@ -69,7 +68,6 @@ public class FreshMartApp extends Application {
         showAuthForm(form);
     }
 
-    /** Login and registration share one screen: only the form on the right is swapped. */
     private void showAuthForm(Parent form) {
         if (stage.getScene() == null || !(stage.getScene().getRoot() instanceof AuthLayout)) setRoot(new AuthLayout());
         ((AuthLayout) stage.getScene().getRoot()).showForm(form);

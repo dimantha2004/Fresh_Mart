@@ -13,7 +13,6 @@ import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Everything the application persists, saved and loaded as a single object graph. */
 public class DataStore implements Serializable {
     private static final long serialVersionUID = 2L;
 
@@ -21,12 +20,11 @@ public class DataStore implements Serializable {
     private final Repository<Customer> customers = new Repository<>();
     private final Repository<Administrator> administrators = new Repository<>();
     private final Repository<Order> orders = new Repository<>();
-    private final Repository<Invoice> invoices = new Repository<>(); // keyed by order ID (one invoice per order)
+    private final Repository<Invoice> invoices = new Repository<>();
 
-    /** Secondary index email -> NIC: O(1) login lookup and email uniqueness check. */
     private final Map<String, String> customerNicByEmail = new HashMap<>();
 
-    private final List<Notification> notifications = new ArrayList<>(); // oldest first
+    private final List<Notification> notifications = new ArrayList<>();
     private int lastOrderNumber;
     private int lastInvoiceNumber;
 

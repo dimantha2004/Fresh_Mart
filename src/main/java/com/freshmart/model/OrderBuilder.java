@@ -15,12 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-/**
- * BUILDER pattern: collects a delivery order step by step. Nothing is checked or changed until
- * {@link #build}, which validates every order rule and only then creates the {@link Order}.
- * A rejected order therefore never exists, uses no order number and takes no stock.
- * Use one builder for one order.
- */
+/** Builder pattern: all rules are checked before the order is created. */
 public class OrderBuilder {
     private final LocalDate today;
     private final PricingCatalogue pricing;
@@ -40,7 +35,6 @@ public class OrderBuilder {
         return this;
     }
 
-    /** Adding the same product again increases its quantity. */
     public OrderBuilder addProduct(Product product, int quantity) {
         if (quantity <= 0) throw new ValidationException("Quantity for " + product.getName() + " must be at least 1.");
         selections.merge(product, quantity, Integer::sum);
@@ -57,15 +51,11 @@ public class OrderBuilder {
         return this;
     }
 
-    /** The status the new order starts in. A new order must start as Placed. */
     public OrderBuilder initialState(OrderState state) {
         this.initialState = state;
         return this;
     }
 
-    /**
-     * @param orderIds called only after every rule has passed
-     */
     public Order build(Supplier<String> orderIds, LocalDateTime placedAt) {
         if (customer == null) throw new ValidationException("An order needs a registered customer.");
         validateDelivery();

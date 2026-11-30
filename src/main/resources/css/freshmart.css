@@ -166,8 +166,7 @@
 .invoice-total { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: -fm-green-dark; }
 .separator .line { -fx-border-color: -fm-border; }
 
-/* -fx-background must stay a light colour: JavaFX derives the default text colour from it
-   (a transparent value makes every label inside a ScrollPane render white). */
+/* -fx-background must be a light colour, or label text turns white. */
 .scroll-pane, .scroll-pane > .viewport { -fx-background-color: transparent; -fx-background: -fm-bg; }
 
 /* ---------- Charts ---------- */

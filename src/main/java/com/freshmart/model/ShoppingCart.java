@@ -8,11 +8,6 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * The customer's cart for the current session. A LinkedHashMap keyed by product ID gives O(1)
- * lookups when the same product is added twice, while keeping the order products were added in.
- * Stock is checked here for quick feedback, and checked again by OrderService when ordering.
- */
 public class ShoppingCart {
     private final Map<String, Line> lines = new LinkedHashMap<>();
 
@@ -41,7 +36,6 @@ public class ShoppingCart {
 
     public Collection<Line> getLines() { return Collections.unmodifiableCollection(lines.values()); }
 
-    /** Product ID -> quantity, the form OrderService needs to place the order. */
     public Map<String, Integer> toQuantities() {
         Map<String, Integer> result = new LinkedHashMap<>();
         lines.forEach((id, line) -> result.put(id, line.quantity()));

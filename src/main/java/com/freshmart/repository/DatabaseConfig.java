@@ -7,10 +7,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
 
-/**
- * MySQL connection settings, read from db.properties in the working directory. A JVM option
- * (-Ddb.url, -Ddb.user, -Ddb.password) overrides the file. The password is never in the source code.
- */
 public record DatabaseConfig(String url, String user, String password) {
 
     public static final String DEFAULT_URL = "jdbc:mysql://localhost:3306/freshmart?createDatabaseIfNotExist=true";
@@ -33,7 +29,6 @@ public record DatabaseConfig(String url, String user, String password) {
         return System.getProperty(key, file.getProperty(key, fallback));
     }
 
-    /** The same server and login, using another database name. */
     public DatabaseConfig withSchema(String schema) {
         return new DatabaseConfig(url.replaceFirst("(//[^/]+/)[^?]*", "$1" + schema), user, password);
     }

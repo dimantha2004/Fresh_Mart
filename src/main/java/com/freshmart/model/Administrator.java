@@ -2,7 +2,6 @@ package com.freshmart.model;
 
 import com.freshmart.util.Validator;
 
-/** A FreshMart staff member who manages products, stock and orders. */
 public class Administrator extends User {
     private static final long serialVersionUID = 1L;
 
@@ -18,7 +17,6 @@ public class Administrator extends User {
         this.username = username;
     }
 
-    /** Rebuilds a saved administrator. Used by the storage layer only. */
     public static Administrator restore(String username, String fullName, String storedHash) {
         return new Administrator(username, fullName, storedHash, true);
     }

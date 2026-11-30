@@ -5,10 +5,7 @@ import com.freshmart.pricing.PricingCatalogue;
 
 import java.math.BigDecimal;
 
-/**
- * Step 4: adds tax for each category on its discounted product value. The delivery fee is not
- * taxed, although this layer is applied after it.
- */
+/** The delivery fee is not taxed. */
 public class TaxDecorator extends BillDecorator {
     private final PricingCatalogue pricing;
 

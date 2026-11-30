@@ -2,7 +2,6 @@ package com.freshmart.pricing;
 
 import java.math.BigDecimal;
 
-/** Table 1 rules for Household Essentials. */
 public class HouseholdPricing implements PricingStrategy {
 
     @Override

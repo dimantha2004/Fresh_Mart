@@ -6,10 +6,6 @@ import com.freshmart.util.Validator;
 
 import java.io.Serializable;
 
-/**
- * Common base for everyone who can log in. Subclasses decide which value identifies them at the
- * login screen (email for customers, username for administrators) and what role they play.
- */
 public abstract class User implements Identifiable, Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -21,16 +17,13 @@ public abstract class User implements Identifiable, Serializable {
         changePassword(plainPassword);
     }
 
-    /** For rebuilding a saved user: takes the stored hash, so no plain password is needed. */
     protected User(String fullName, String storedHash, boolean restoring) {
         setFullName(fullName);
         this.passwordHash = storedHash;
     }
 
-    /** The salted hash, for saving. The plain password is never kept. */
     public String getPasswordHash() { return passwordHash; }
 
-    /** The value typed into the login form to identify this user. */
     public abstract String getLoginId();
 
     public abstract Role getRole();

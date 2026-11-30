@@ -11,10 +11,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * OBSERVER pattern: the concrete observer. It adds an in-app notification for the order's
- * customer. The order service saves it in the same commit as the status change.
- */
+/** Observer pattern: concrete observer. */
 public class CustomerNotifier implements OrderObserver {
     private final Database db;
     private final Clock clock;
@@ -33,7 +30,6 @@ public class CustomerNotifier implements OrderObserver {
                 order.getStatus(), message, LocalDateTime.now(clock)));
     }
 
-    /** A customer's notifications, newest first. */
     public List<Notification> notificationsFor(Customer customer) {
         List<Notification> result = new ArrayList<>();
         for (Notification n : db.data().notifications()) {

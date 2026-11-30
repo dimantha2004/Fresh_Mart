@@ -26,12 +26,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/** Administrator home: summary cards, stock chart, stock alerts and the latest orders. */
 public class AdminDashboardView extends VBox {
 
     public AdminDashboardView(Services s, Shell shell) {
         super(18);
-        setMinHeight(USE_PREF_SIZE); // scroll rather than squash the tables on small windows
+        setMinHeight(USE_PREF_SIZE);
         List<Product> low = s.products().findByStatus(StockStatus.LOW_STOCK);
         List<Product> out = s.products().findByStatus(StockStatus.OUT_OF_STOCK);
 
@@ -88,14 +87,13 @@ public class AdminDashboardView extends VBox {
         CategoryAxis x = new CategoryAxis();
         NumberAxis y = new NumberAxis();
         y.setLabel("Units");
-        x.setAnimated(false); // axes animate separately from the chart
+        x.setAnimated(false);
         y.setAnimated(false);
         BarChart<String, Number> chart = new BarChart<>(x, y);
         XYChart.Series<String, Number> units = new XYChart.Series<>();
         units.setName("Units in stock");
         byCategory.forEach((category, products) -> {
             XYChart.Data<String, Number> bar = new XYChart.Data<>(category.toString(), unitsOf(products), category);
-            // The bar node is created by the chart; colour it as soon as it exists.
             bar.nodeProperty().addListener((obs, old, node) -> { if (node != null) colourBar(node, category); });
             units.getData().add(bar);
         });
@@ -107,7 +105,6 @@ public class AdminDashboardView extends VBox {
         return chart;
     }
 
-    /** One colour per category, used for the bars and the legend. */
     private static String colourOf(Category category) {
         return switch (category) {
             case VEGETABLES -> "#43A047";
@@ -125,7 +122,6 @@ public class AdminDashboardView extends VBox {
         return products.stream().mapToInt(Product::getStockQuantity).sum();
     }
 
-    /** Colour dot + category name + unit count under the chart. */
     private static FlowPane chartLegend(Map<Category, List<Product>> byCategory) {
         FlowPane legend = new FlowPane(18, 6);
         byCategory.forEach((category, products) -> {

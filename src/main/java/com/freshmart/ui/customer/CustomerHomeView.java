@@ -21,12 +21,11 @@ import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
 
-/** Customer home: order summary, category tiles showing each category's delivery rules, and recent orders. */
 public class CustomerHomeView extends VBox {
 
     public CustomerHomeView(Services s, CustomerSession session) {
         super(18);
-        setMinHeight(USE_PREF_SIZE); // scroll rather than squash on small windows
+        setMinHeight(USE_PREF_SIZE);
         List<Order> orders = s.orders().ordersFor(session.customer());
         long active = orders.stream().filter(Order::isActive).count();
         BigDecimal spent = orders.stream().filter(o -> o.getStatus() != OrderStatus.CANCELLED)
@@ -61,7 +60,6 @@ public class CustomerHomeView extends VBox {
                     Ui.spacer(), Ui.label(Money.format(o.getBill().finalAmount())), Ui.orderBadge(o.getStatus())));
         }
 
-        // The newest notification, so a status change is visible as soon as the customer signs in.
         List<Notification> updates = s.notifications().notificationsFor(session.customer());
         Button viewUpdates = new Button("View all notifications");
         viewUpdates.getStyleClass().add("secondary");
@@ -77,7 +75,6 @@ public class CustomerHomeView extends VBox {
                 Ui.card(Ui.label("Recent orders", "section-title"), recent));
     }
 
-    /** A clickable tile per category that also shows its delivery fee, minimum order, discount and tax. */
     private VBox categoryTile(Services s, CustomerSession session, Category c) {
         long available = s.products().filterByCategory(s.products().findAll(), c).stream()
                 .filter(p -> p.getStockStatus().isOrderable()).count();

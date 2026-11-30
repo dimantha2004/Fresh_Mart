@@ -3,7 +3,6 @@ package com.freshmart.model.state;
 import com.freshmart.model.OrderStatus;
 import java.util.Optional;
 
-/** Being packed. This is the last state from which it can be cancelled. */
 public record PreparingState() implements OrderState {
     @Override
     public OrderStatus status() { return OrderStatus.PREPARING; }

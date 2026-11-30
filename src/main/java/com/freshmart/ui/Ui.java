@@ -35,7 +35,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 import java.util.function.Function;
 
-/** Small reusable building blocks so every screen looks and behaves the same way. */
 public final class Ui {
     public static final String STYLESHEET =
             Objects.requireNonNull(Ui.class.getResource("/css/freshmart.css")).toExternalForm();
@@ -45,15 +44,12 @@ public final class Ui {
 
     private Ui() { }
 
-    // ---------- Text ----------
-
     public static Label label(String text, String... styleClasses) {
         Label label = new Label(text);
         label.getStyleClass().addAll(styleClasses);
         return label;
     }
 
-    /** Page heading with a grey line underneath. */
     public static VBox header(String title, String subtitle) {
         VBox box = new VBox(2, label(title, "page-title"), label(subtitle, "page-subtitle"));
         box.setPadding(new Insets(0, 0, 8, 0));
@@ -71,15 +67,12 @@ public final class Ui {
         return region;
     }
 
-    // ---------- Cards ----------
-
     public static VBox card(Node... children) {
         VBox box = new VBox(12, children);
         box.getStyleClass().add("card");
         return box;
     }
 
-    /** Summary card with a coloured accent bar. accent: "", "warning", "danger" or "info". */
     public static HBox statCard(String caption, String value, String accent, Runnable onClick) {
         Region bar = new Region();
         bar.getStyleClass().addAll("stat-accent", accent);
@@ -91,8 +84,6 @@ public final class Ui {
         if (onClick != null) card.setOnMouseClicked(e -> onClick.run());
         return card;
     }
-
-    // ---------- Badges ----------
 
     public static Label badge(String text, String kind) {
         Label badge = label(text, "badge", "badge-" + kind);
@@ -118,8 +109,6 @@ public final class Ui {
         });
     }
 
-    // ---------- Tables ----------
-
     public static <S> TableColumn<S, String> column(String title, Function<S, String> value, double prefWidth) {
         TableColumn<S, String> column = new TableColumn<>(title);
         column.setCellValueFactory(c -> new ReadOnlyStringWrapper(value.apply(c.getValue())));
@@ -127,7 +116,6 @@ public final class Ui {
         return column;
     }
 
-    /** A column that shows a node (e.g. a status badge) instead of plain text. */
     public static <S> TableColumn<S, S> nodeColumn(String title, Function<S, Node> node, double prefWidth) {
         TableColumn<S, S> column = new TableColumn<>(title);
         column.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue()));
@@ -151,17 +139,11 @@ public final class Ui {
         return table;
     }
 
-    /**
-     * Replaces a table's rows and forces every cell to redraw. Rows are the live model objects, so
-     * after an edit (new status, stock or name) the "new" row is the same instance as the old one and
-     * JavaFX would otherwise skip redrawing it, leaving stale values on screen.
-     */
+    /** Redraws all cells, so edits to a row object show. */
     public static <S> void setRows(TableView<S> table, Collection<S> rows) {
         table.setItems(FXCollections.observableArrayList(rows));
         table.refresh();
     }
-
-    // ---------- Forms ----------
 
     public static GridPane form() {
         GridPane grid = new GridPane();
@@ -179,7 +161,6 @@ public final class Ui {
         GridPane.setValignment(label, javafx.geometry.VPos.CENTER);
     }
 
-    /** Category drop-down whose first entry, "All categories", means no filter. */
     public static ComboBox<String> categoryFilter() {
         ComboBox<String> combo = new ComboBox<>();
         combo.getItems().add(ALL_CATEGORIES);
@@ -188,7 +169,6 @@ public final class Ui {
         return combo;
     }
 
-    /** The chosen category, or null for "All categories". */
     public static Category selectedCategory(ComboBox<String> combo) {
         for (Category c : Category.values()) if (c.toString().equals(combo.getValue())) return c;
         return null;
@@ -213,20 +193,12 @@ public final class Ui {
     public static HBox row(double spacing, Node... children) {
         HBox box = new HBox(spacing, children);
         box.setAlignment(Pos.CENTER_LEFT);
-        // Buttons and labels keep their full text; text fields and spacers absorb any shortage of space.
         for (Node child : children) {
             if (child instanceof Labeled labeled) labeled.setMinWidth(Region.USE_PREF_SIZE);
         }
         return box;
     }
 
-    // ---------- Dialogs ----------
-
-    /**
-     * Runs a user action and turns rule violations into a friendly error dialog. Event handlers
-     * call services through this, so they contain no business logic themselves.
-     * @return true when the action succeeded
-     */
     public static boolean attempt(Runnable action) {
         try {
             action.run();

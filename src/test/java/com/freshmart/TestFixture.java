@@ -36,10 +36,7 @@ public final class TestFixture {
 
     public static TestFixture empty(Path dir) { return new TestFixture(dir); }
 
-    /**
-     * V001 Vegetables 1000.00 x50 | D001 Dairy 1500.00 x20 | F001 Fruits 600.00 x0 (out of stock)
-     * H001 Household 1000.00 x5 (low stock) | F002 Fruits 1250.00 x30
-     */
+    /** Test products: V001, D001, F001 (out of stock), H001 (low stock), F002. */
     public static TestFixture withProducts(Path dir) {
         TestFixture f = new TestFixture(dir);
         f.services.products().addProduct("V001", "Carrots", Category.VEGETABLES, new BigDecimal("1000.00"), 50);

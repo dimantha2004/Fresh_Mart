@@ -5,10 +5,7 @@ import com.freshmart.exception.ValidationException;
 import java.io.Serializable;
 import java.math.BigDecimal;
 
-/**
- * One line of an order. Product details are copied (snapshotted) at the moment the order is
- * placed, so later price or name changes in the catalogue do not alter past orders or invoices.
- */
+/** Copies product details, so later changes do not affect past orders. */
 public record OrderItem(String productId, String productName, Category category,
                         BigDecimal unitPrice, int quantity) implements Serializable {
 
@@ -21,7 +18,6 @@ public record OrderItem(String productId, String productName, Category category,
                 product.getUnitPrice(), quantity);
     }
 
-    /** Unit price x quantity. */
     public BigDecimal subtotal() {
         return unitPrice.multiply(BigDecimal.valueOf(quantity));
     }

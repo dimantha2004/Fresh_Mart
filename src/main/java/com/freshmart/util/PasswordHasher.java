@@ -7,10 +7,7 @@ import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.util.Base64;
 
-/**
- * Salted PBKDF2 password hashing from the JDK, stored as "iterations:salt:hash" (Base64).
- * Plain-text passwords are never kept in memory longer than the login call or written to disk.
- */
+/** Salted PBKDF2 password hashing. */
 public final class PasswordHasher {
     private static final int ITERATIONS = 600_000;
     private static final int KEY_BITS = 256;
