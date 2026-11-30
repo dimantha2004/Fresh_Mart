@@ -55,9 +55,7 @@ mvn test
 107 JUnit tests. The four in `MySqlStorageTest` use the database `freshmart_test`, which they **drop and recreate**.
 They are skipped if MySQL cannot be reached. Test cases and results: `docs/TEST_CASES.md` (in the submission ZIP).
 
-`ScreenshotTour` (under `src/test`) drives the real application and, when run, saves 46 screenshots to `docs/screenshots/`.
-It drops and uses the database `freshmart_tour`, never `freshmart`. `CodeShots` renders the code images used in
-the report. `docs/report/figures/make_flowchart.py` draws the flowchart (needs Python with Pillow).
+`docs/report/figures/make_flowchart.py` draws the flowchart (needs Python with Pillow).
 
 ## UML class diagrams
 
@@ -80,6 +78,6 @@ The `docs/` folder is in the submission ZIP, not in the Git repository.
 ```
 src/main/java/com/freshmart/   model, pricing, billing, notification, service, repository, algorithm, exception, util, ui
 src/main/resources/            db/schema.sql, fxml/, css/, images/products/
-src/test/java/com/freshmart/   JUnit tests, ScreenshotTour, CodeShots
+src/test/java/com/freshmart/   JUnit tests and their helpers
 docs/                          test cases, UML, AI-use record, flowchart script (the report is submitted separately)
 ```
