@@ -4,10 +4,6 @@ import com.freshmart.model.Product;
 
 import java.util.Comparator;
 
-/**
- * The sort orders offered in the UI. Each option carries its own Comparator, which MergeSort
- * uses without knowing which field is being compared (a comparator supplied by the caller).
- */
 public enum ProductSortOption {
     ID("Product ID", Comparator.comparing(Product::getProductId)),
     NAME("Name (A-Z)", Comparator.comparing(Product::getName, String.CASE_INSENSITIVE_ORDER)),

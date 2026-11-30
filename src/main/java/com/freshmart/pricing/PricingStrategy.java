@@ -4,10 +4,7 @@ import com.freshmart.util.Money;
 
 import java.math.BigDecimal;
 
-/**
- * STRATEGY pattern: the pricing rules of one product category. Implementations are
- * interchangeable, so billing code works with this interface and never names a category.
- */
+/** Strategy pattern: pricing rules for one category. */
 public interface PricingStrategy {
 
     BigDecimal deliveryFee();
@@ -18,7 +15,6 @@ public interface PricingStrategy {
 
     BigDecimal taxRate();
 
-    /** A strategy may override this to use a different discount rule, such as tiers. */
     default BigDecimal discountOn(BigDecimal categorySubtotal) {
         return Money.round(categorySubtotal.multiply(discountRate()));
     }

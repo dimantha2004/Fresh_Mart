@@ -24,7 +24,6 @@ import javafx.scene.layout.VBox;
 import java.io.UncheckedIOException;
 import java.util.List;
 
-/** Add, update, remove, search, filter and sort products. */
 public class ProductManagementView extends VBox {
     private final Services s;
     private final TextField search = new TextField();
@@ -97,11 +96,6 @@ public class ProductManagementView extends VBox {
         }
     }
 
-    /**
-     * Add/edit form. The Save button's event filter calls the service and keeps the dialog open
-     * with the error message if validation fails, so the administrator does not lose their input.
-     * @return true if the product was saved
-     */
     private boolean showProductDialog(Product existing) {
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle(existing == null ? "Add product" : "Edit product " + existing.getProductId());
@@ -112,7 +106,7 @@ public class ProductManagementView extends VBox {
 
         TextField id = new TextField(existing == null ? "" : existing.getProductId());
         id.setPromptText("e.g. V007");
-        id.setDisable(existing != null); // the ID is the permanent key
+        id.setDisable(existing != null);
         TextField name = new TextField(existing == null ? "" : existing.getName());
         ComboBox<Category> cat = new ComboBox<>(FXCollections.observableArrayList(Category.values()));
         cat.setValue(existing == null ? null : existing.getCategory());
@@ -140,7 +134,7 @@ public class ProductManagementView extends VBox {
 
         Button save = (Button) dialog.getDialogPane().lookupButton(saveType);
         save.getStyleClass().add("primary");
-        // Set once a new product has been created, so a retry after an image error updates it instead of re-adding.
+        // prevents adding the product twice if the image step fails
         String[] savedId = {existing == null ? null : existing.getProductId()};
         save.addEventFilter(ActionEvent.ACTION, event -> {
             try {
@@ -152,10 +146,10 @@ public class ProductManagementView extends VBox {
                 } else {
                     s.products().updateProduct(savedId[0], name.getText(), cat.getValue(), unitPrice, quantity);
                 }
-                image.apply(s.products(), savedId[0]); // copy/delete the image only once the product details are saved
+                image.apply(s.products(), savedId[0]);
             } catch (ValidationException | UncheckedIOException e) {
                 error.setText(e.getMessage());
-                event.consume(); // keep the dialog open
+                event.consume();
             }
         });
         return dialog.showAndWait().filter(saveType::equals).isPresent();

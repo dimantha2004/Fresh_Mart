@@ -13,13 +13,11 @@ import com.freshmart.service.ProductService;
 
 import java.time.Clock;
 
-/** The application's services, created once and handed to every screen. */
 public record Services(AuthService auth, CustomerService customers, ProductService products, OrderService orders,
                        ProductImageStore images, CustomerNotifier notifications) {
 
     public static Services create(Database db, Clock clock, Path imageFolder) {
         ProductImageStore images = new ProductImageStore(imageFolder);
-        // Observer pattern: the notifier subscribes to every order status change.
         CustomerNotifier notifier = new CustomerNotifier(db, clock);
         OrderStatusPublisher publisher = new OrderStatusPublisher();
         publisher.subscribe(notifier);

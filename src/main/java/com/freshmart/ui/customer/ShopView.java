@@ -29,7 +29,6 @@ import javafx.scene.layout.StackPane;
 import java.util.List;
 import java.util.Locale;
 
-/** Product browsing for customers: category chips, search by name or ID, sorting and add-to-cart. */
 public class ShopView extends VBox {
     private final Services s;
     private final CustomerSession session;
@@ -106,7 +105,6 @@ public class ShopView extends VBox {
         qty.setDisable(!orderable);
         add.setOnAction(e -> addToCart(p, qty));
 
-        // Product picture on a background tinted by category; faded when the product cannot be ordered.
         StackPane picture = new StackPane(ProduceArt.productImage(p, s.images(), 198, 120));
         picture.getStyleClass().addAll("product-image", "cat-" + p.getCategory().name().toLowerCase(Locale.ROOT));
         if (!orderable) picture.setOpacity(0.45);

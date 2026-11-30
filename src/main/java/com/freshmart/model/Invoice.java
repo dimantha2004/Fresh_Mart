@@ -7,10 +7,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
-/**
- * An invoice issued when an order is placed. Customer details are copied at issue time, and the
- * items and bill come from the order's own snapshot, so the invoice never changes afterwards.
- */
 public record Invoice(String invoiceNumber, String orderId, LocalDateTime issuedAt,
                       String customerNic, String customerName, String contactNumber,
                       String deliveryAddress, String email,
@@ -21,7 +17,6 @@ public record Invoice(String invoiceNumber, String orderId, LocalDateTime issued
         items = List.copyOf(items);
     }
 
-    /** Stored under the order ID: there is exactly one invoice per order. */
     @Override
     public String getId() { return orderId; }
 

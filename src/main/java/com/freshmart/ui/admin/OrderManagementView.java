@@ -19,7 +19,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Queue;
 
-/** View all orders, work through the pending queue and move orders along the delivery workflow. */
 public class OrderManagementView extends VBox {
     private static final String ALL = "All statuses";
 

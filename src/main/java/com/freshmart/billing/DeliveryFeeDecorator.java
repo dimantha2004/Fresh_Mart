@@ -5,7 +5,6 @@ import com.freshmart.pricing.PricingCatalogue;
 
 import java.math.BigDecimal;
 
-/** Step 3: adds one delivery fee, the highest among the categories on the bill. */
 public class DeliveryFeeDecorator extends BillDecorator {
     private final PricingCatalogue pricing;
 

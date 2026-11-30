@@ -1,9 +1,5 @@
 package com.freshmart.model;
 
-/**
- * The name of each stage, used for display and filtering. The rules about moving between stages
- * belong to the State pattern classes in {@code model.state}.
- */
 public enum OrderStatus {
     PLACED("Placed"),
     CONFIRMED("Confirmed"),

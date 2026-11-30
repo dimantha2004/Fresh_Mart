@@ -8,9 +8,8 @@ import com.freshmart.repository.Database;
 
 import java.util.Optional;
 
-/** Checks login credentials for both roles. */
 public class AuthService {
-    // Same message for "unknown user" and "wrong password" so the form does not reveal which accounts exist.
+    // same message, so it does not reveal which accounts exist
     private static final String FAILED = "Incorrect login details. Please check and try again.";
 
     private final Database db;

@@ -6,7 +6,7 @@ import com.freshmart.model.OrderStatus;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/** OBSERVER pattern: the subject. It tells every subscribed observer about each status change. */
+/** Observer pattern: subject. */
 public class OrderStatusPublisher {
     private final List<OrderObserver> observers = new CopyOnWriteArrayList<>();
 

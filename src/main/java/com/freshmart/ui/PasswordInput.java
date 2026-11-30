@@ -17,11 +17,6 @@ import javafx.scene.shape.Path;
 import javafx.scene.shape.QuadCurveTo;
 import javafx.scene.shape.StrokeLineCap;
 
-/**
- * A password field with an eye button that shows or hides the typed password.
- * A masked PasswordField and a plain TextField share the same text, and the button swaps which
- * one is visible. Usable from FXML: {@code <PasswordInput fx:id="passwordField" promptText="..."/>}.
- */
 public class PasswordInput extends StackPane {
     private final PasswordField hidden = new PasswordField();
     private final TextField shown = new TextField();
@@ -34,7 +29,7 @@ public class PasswordInput extends StackPane {
         shown.setManaged(false);
 
         toggle.getStyleClass().add("eye-button");
-        toggle.setFocusTraversable(false); // Tab goes straight to the next field
+        toggle.setFocusTraversable(false);
         toggle.setOnAction(e -> setRevealed(!shown.isVisible()));
         StackPane.setAlignment(toggle, Pos.CENTER_RIGHT);
 
@@ -74,7 +69,6 @@ public class PasswordInput extends StackPane {
         shown.setPromptText(prompt);
     }
 
-    /** An outline eye; crossed out when the password is currently visible (click to hide). */
     private static Group eyeIcon(boolean open) {
         Path outline = new Path(new MoveTo(1, 8), new QuadCurveTo(9, -2, 17, 8), new QuadCurveTo(9, 18, 1, 8), new ClosePath());
         outline.setFill(null);

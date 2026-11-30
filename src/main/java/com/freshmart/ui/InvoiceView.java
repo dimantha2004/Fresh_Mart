@@ -31,7 +31,6 @@ import javafx.stage.Stage;
 import javafx.stage.Window;
 
 import java.math.BigDecimal;
-/** The printable invoice document, plus the bill breakdown reused by the checkout preview. */
 public class InvoiceView extends VBox {
 
     public InvoiceView(Invoice invoice, Order order) {
@@ -73,7 +72,7 @@ public class InvoiceView extends VBox {
     private static Label wrapping(String text) {
         Label label = new Label(text);
         label.setWrapText(true);
-        label.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE); // keep every wrapped line visible
+        label.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
         return label;
     }
 
@@ -97,14 +96,9 @@ public class InvoiceView extends VBox {
         return grid;
     }
 
-    /**
-     * Every calculation step of the bill, one line each, so the customer can check the arithmetic.
-     * Used on the invoice and as the live preview on the checkout screen.
-     */
     public static GridPane billSummary(Bill bill, BigDecimal minimumOrder) {
         GridPane grid = new GridPane();
         grid.getStyleClass().add("invoice-grid");
-        // The description column grows/shrinks with its container; the amount column stays readable.
         ColumnConstraints description = new ColumnConstraints(180, 280, Double.MAX_VALUE);
         description.setHgrow(Priority.ALWAYS);
         ColumnConstraints amount = new ColumnConstraints(150, 155, 170);
@@ -140,7 +134,6 @@ public class InvoiceView extends VBox {
         return grid;
     }
 
-    /** Sends the invoice to a printer (choose "Microsoft Print to PDF" to save it as a PDF). */
     public static void print(Node node, Window owner) {
         PrinterJob job = PrinterJob.createPrinterJob();
         if (job == null) {
@@ -149,8 +142,7 @@ public class InvoiceView extends VBox {
         }
         Printer before = job.getPrinter();
         if (!job.showPrintDialog(owner)) return;
-        // Choosing another printer in the dialog can keep the first printer's page size (a label printer's
-        // narrow page shrank the invoice to a dot), so take the page from the chosen printer.
+        // use the chosen printer's page size, or the invoice can print very small
         PageLayout page = job.getPrinter().equals(before)
                 ? job.getJobSettings().getPageLayout() : job.getPrinter().getDefaultPageLayout();
         double scale = Math.min(1, Math.min(page.getPrintableWidth() / node.getBoundsInParent().getWidth(),
@@ -163,7 +155,6 @@ public class InvoiceView extends VBox {
         else Ui.error("Printing failed", "The invoice could not be sent to the printer.");
     }
 
-    /** Opens the invoice (with the order's current status) in its own window. */
     public static void showWindow(Window owner, Invoice invoice, Order order) {
         InvoiceView view = new InvoiceView(invoice, order);
         ScrollPane scroll = new ScrollPane(view);

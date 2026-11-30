@@ -9,7 +9,6 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-/** The concrete component, step 1: the product total, which is the sum of unit price x quantity. */
 public class ProductTotalBill implements BillComponent {
     private final Map<Category, BigDecimal> subtotals = new EnumMap<>(Category.class);
     private BigDecimal total = BigDecimal.ZERO;

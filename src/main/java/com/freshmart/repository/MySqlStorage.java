@@ -30,12 +30,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Keeps the data in MySQL tables (see db/schema.sql). All values are passed as prepared-statement
- * parameters, and each save is one transaction.
- */
 public class MySqlStorage implements DataStorage {
-    /** Child tables first, so foreign keys are respected when rows are cleared. */
+    /** Child tables first, because of foreign keys. */
     private static final String[] TABLES = {"notifications", "invoices", "bill_charges", "order_items", "orders",
             "products", "customers", "administrators", "counters"};
 
@@ -62,8 +58,6 @@ public class MySqlStorage implements DataStorage {
         }
     }
 
-    // ---------- Loading ----------
-
     @FunctionalInterface
     private interface RowReader { void read(ResultSet row) throws SQLException; }
 
@@ -78,7 +72,7 @@ public class MySqlStorage implements DataStorage {
         DataStore data = new DataStore();
         try (Connection c = connect()) {
             c.setTransactionIsolation(Connection.TRANSACTION_REPEATABLE_READ);
-            c.setAutoCommit(false); // read every table from one consistent snapshot
+            c.setAutoCommit(false); // read all tables from one snapshot
             forEach(c, "SELECT * FROM administrators ORDER BY position", r -> data.administrators().save(
                     Administrator.restore(r.getString("username"), r.getString("full_name"), r.getString("password_hash"))));
             forEach(c, "SELECT * FROM customers ORDER BY position", r -> {
@@ -141,12 +135,7 @@ public class MySqlStorage implements DataStorage {
         });
     }
 
-    // ---------- Saving ----------
-
-    /*
-     * ponytail: each save rewrites every row in one transaction. That is simple and correct for one
-     * user and a small shop; switch to per-row updates before several users share the database.
-     */
+    /* Rewrites all rows on each save. Fine for a single user. */
     @Override
     public void save(DataStore data) {
         try (Connection c = connect()) {
@@ -225,7 +214,6 @@ public class MySqlStorage implements DataStorage {
         insert(c, "counters (name, value)", rows);
     }
 
-    /** Batch insert of the rows, then clears the list so it can be reused. */
     private static void insert(Connection c, String tableAndColumns, List<Object[]> rows) throws SQLException {
         if (rows.isEmpty()) return;
         String marks = "?" + ", ?".repeat(rows.get(0).length - 1);

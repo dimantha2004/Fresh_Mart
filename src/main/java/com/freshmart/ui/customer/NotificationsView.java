@@ -9,7 +9,6 @@ import javafx.scene.layout.VBox;
 
 import java.util.List;
 
-/** The messages the customer has received about order status changes, newest first. */
 public class NotificationsView extends VBox {
 
     public NotificationsView(Services s, CustomerSession session) {

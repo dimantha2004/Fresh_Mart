@@ -6,7 +6,6 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Chooses the {@link PricingStrategy} used for each category. */
 public final class PricingCatalogue {
     private final Map<Category, PricingStrategy> strategies;
 
@@ -14,7 +13,6 @@ public final class PricingCatalogue {
         this.strategies = strategies;
     }
 
-    /** The rates in Table 1 of the case study. */
     public static PricingCatalogue standard() {
         Map<Category, PricingStrategy> map = new EnumMap<>(Category.class);
         map.put(Category.VEGETABLES, new VegetablePricing());
@@ -24,7 +22,6 @@ public final class PricingCatalogue {
         return new PricingCatalogue(map);
     }
 
-    /** A copy of this catalogue with a different strategy for one category. */
     public PricingCatalogue with(Category category, PricingStrategy strategy) {
         Map<Category, PricingStrategy> copy = new EnumMap<>(strategies);
         copy.put(category, Objects.requireNonNull(strategy));

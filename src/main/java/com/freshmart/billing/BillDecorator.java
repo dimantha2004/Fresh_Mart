@@ -5,7 +5,7 @@ import com.freshmart.model.Category;
 import java.math.BigDecimal;
 import java.util.Map;
 
-/** The base decorator: passes every call to the wrapped bill. Subclasses change only their step. */
+/** Base decorator. */
 public abstract class BillDecorator implements BillComponent {
     protected final BillComponent wrapped;
 

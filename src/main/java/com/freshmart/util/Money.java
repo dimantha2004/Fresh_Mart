@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
 
-/** Currency helpers. All amounts are LKR and kept to 2 decimal places. */
 public final class Money {
     private Money() { }
 

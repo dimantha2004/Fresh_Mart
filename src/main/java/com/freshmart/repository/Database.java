@@ -1,11 +1,5 @@
 package com.freshmart.repository;
 
-/**
- * The application's data: loaded into memory at start and saved through a {@link DataStorage}.
- *
- * Services change objects in memory and then call {@link #commit()}. If saving fails, memory is
- * reloaded from storage, so an order and its stock changes are either both saved or both undone.
- */
 public class Database {
     private final DataStorage storage;
     private DataStore data;
@@ -16,7 +10,7 @@ public class Database {
     }
 
     public DataStore data() {
-        if (data == null) data = storage.load(); // an earlier failed save could not reload at once
+        if (data == null) data = storage.load();
         return data;
     }
 
@@ -31,7 +25,7 @@ public class Database {
         }
     }
 
-    /** Discards unsaved changes after a failure by reloading what was last saved. */
+    /** Reloads saved data after a failed save. */
     public void rollback(RuntimeException failure) {
         data = null;
         try {

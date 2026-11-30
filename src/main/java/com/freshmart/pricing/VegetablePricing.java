@@ -2,7 +2,6 @@ package com.freshmart.pricing;
 
 import java.math.BigDecimal;
 
-/** Table 1 rules for Vegetables. */
 public class VegetablePricing implements PricingStrategy {
 
     @Override

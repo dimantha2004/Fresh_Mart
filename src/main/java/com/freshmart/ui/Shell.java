@@ -17,11 +17,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
-/**
- * The layout shared by the administrator and customer portals: a sidebar with navigation on the
- * left and the selected screen on the right. Screens are rebuilt every time they are opened, so
- * they always show the latest data without manual refresh logic.
- */
 public class Shell extends BorderPane {
     private final VBox nav = new VBox(4);
     private final ToggleGroup group = new ToggleGroup();
@@ -66,10 +61,8 @@ public class Shell extends BorderPane {
 
     public void show(int index) { show(index, screens.get(index).get()); }
 
-    /** Shows a specific instance of a screen (e.g. the shop pre-filtered to one category). */
     public void show(int index, Node screen) {
         buttons.get(index).setSelected(true);
-        // Wrap in a ScrollPane so small windows can still reach everything.
         ScrollPane scroll = new ScrollPane(screen);
         scroll.setFitToWidth(true);
         scroll.setFitToHeight(true);

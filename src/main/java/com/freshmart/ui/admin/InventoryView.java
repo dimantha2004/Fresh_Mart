@@ -23,7 +23,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/** Stock levels by category, low/out-of-stock filters and stock quantity updates. */
 public class InventoryView extends VBox {
     private final Services s;
     private final ToggleGroup statusGroup = new ToggleGroup();
@@ -37,7 +36,6 @@ public class InventoryView extends VBox {
     private final ComboBox<StockStatus> newStatus = new ComboBox<>(FXCollections.observableArrayList(StockStatus.values()));
     private final Button updateStatus = new Button("Set status");
 
-    /** One row of the "inventory by category" summary table. */
     private record CategoryRow(Category category, int products, int units, int low, int out) { }
 
     public InventoryView(Services s) {
@@ -90,11 +88,11 @@ public class InventoryView extends VBox {
         hint.setWrapText(true);
         hint.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
         selectedLabel.setWrapText(true);
-        selectedLabel.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE); // otherwise the quantity line is cut off
+        selectedLabel.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
         VBox side = Ui.card(Ui.label("Update stock", "section-title"), selectedLabel,
                 Ui.label("NEW QUANTITY", "field-label"), quantity, update,
                 Ui.label("STOCK STATUS", "field-label"), newStatus, updateStatus, hint);
-        side.setSpacing(8); // leaves room for the two-line product label without scrolling the page
+        side.setSpacing(8);
         side.setPrefWidth(270);
         side.setMinWidth(250);
         side.setMaxHeight(VBox.USE_PREF_SIZE);
@@ -159,7 +157,6 @@ public class InventoryView extends VBox {
     private void updateStock() {
         Product p = table.getSelectionModel().getSelectedItem();
         if (p == null) return;
-        // Read the editor text so a typed (not yet committed) value is used, and rejected if it is not a number.
         if (Ui.attempt(() -> s.products().updateStock(p.getProductId(),
                 Ui.parseWholeNumber(quantity.getEditor().getText(), "Stock quantity")))) {
             refresh();

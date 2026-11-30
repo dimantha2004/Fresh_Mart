@@ -32,7 +32,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Cart review, delivery scheduling (date + time slot), live bill preview and order placement. */
 public class CartView extends VBox {
     private final Services s;
     private final CustomerSession session;
@@ -63,7 +62,6 @@ public class CartView extends VBox {
     }
 
     private VBox cartSection() {
-        // ID and category sit under the name, so the money columns can keep their full width.
         var price = Ui.<Line>column("Unit Price", l -> Money.format(l.product().getUnitPrice()), 105);
         var units = Ui.<Line>column("Qty", l -> String.valueOf(l.quantity()), 45);
         var subtotal = Ui.<Line>column("Subtotal", l -> Money.format(OrderItem.of(l.product(), l.quantity()).subtotal()), 115);
@@ -74,7 +72,7 @@ public class CartView extends VBox {
                 Ui.column("Product", l -> l.product().getName() + "\n" + l.product().getProductId() + "  |  "
                         + l.product().getCategory(), 235),
                 price, units, subtotal));
-        table.setFixedCellSize(52); // room for the two lines
+        table.setFixedCellSize(52);
         table.getSelectionModel().selectedItemProperty().addListener((o, a, line) -> {
             if (line != null) quantity.getValueFactory().setValue(line.quantity());
         });
@@ -101,12 +99,11 @@ public class CartView extends VBox {
 
     private VBox checkoutSection() {
         LocalDate earliest = s.orders().earliestDeliveryDate();
-        deliveryDate.setEditable(false); // pick from the calendar only
+        deliveryDate.setEditable(false);
         DateTimeFormatter shown = DateTimeFormatter.ofPattern("EEE, dd MMM yyyy");
         deliveryDate.setConverter(new LocalDateStringConverter(shown, shown));
         deliveryDate.setPromptText("Choose a date");
         deliveryDate.setMaxWidth(Double.MAX_VALUE);
-        // Grey out today and the past in the calendar; the service enforces the same rule.
         deliveryDate.setDayCellFactory(p -> new DateCell() {
             @Override
             public void updateItem(LocalDate date, boolean empty) {
@@ -151,7 +148,7 @@ public class CartView extends VBox {
         session.refreshCartLabel();
         billBox.getChildren().clear();
         if (session.cart().isEmpty()) {
-            session.go(Portals.CART); // rebuild as the empty-cart screen
+            session.go(Portals.CART);
             return;
         }
         List<OrderItem> items = new ArrayList<>();

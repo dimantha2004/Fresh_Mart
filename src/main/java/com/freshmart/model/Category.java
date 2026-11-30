@@ -1,9 +1,5 @@
 package com.freshmart.model;
 
-/**
- * The four product categories. Their fees and rates are not stored here: they are interchangeable
- * pricing strategies (see the {@code pricing} package).
- */
 public enum Category {
     VEGETABLES("Vegetables"),
     FRUITS("Fruits"),

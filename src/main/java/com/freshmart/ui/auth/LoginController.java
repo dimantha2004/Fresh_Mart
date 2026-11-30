@@ -10,7 +10,6 @@ import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.HBox;
 
-/** Login screen: one form, with a toggle choosing whether a customer or an administrator signs in. */
 public class LoginController {
     @FXML private ToggleGroup roleGroup;
     @FXML private ToggleButton customerRole;
@@ -25,7 +24,6 @@ public class LoginController {
 
     public void init(FreshMartApp app) {
         this.app = app;
-        // Keep one role always selected, and adapt the form to it.
         roleGroup.selectedToggleProperty().addListener((obs, old, now) -> {
             if (now == null) old.setSelected(true);
             else updateForRole();

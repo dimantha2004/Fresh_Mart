@@ -31,16 +31,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.function.Supplier;
 
-/**
- * Grocery illustrations drawn with JavaFX shapes, so no image files are needed and they stay sharp
- * at any size. Each drawing uses a 100 x 100 coordinate box and is scaled by {@link #sized}.
- */
 public final class ProduceArt {
 
-    /**
-     * Name keyword -> drawing. Checked in insertion order, so more specific keywords come first
-     * ("milk powder" before "milk", "pineapple" before "apple").
-     */
     private static final Map<String, Supplier<Group>> BY_KEYWORD = new LinkedHashMap<>();
     static {
         BY_KEYWORD.put("milk powder", ProduceArt::milkPowder);
@@ -74,15 +66,7 @@ public final class ProduceArt {
 
     private ProduceArt() { }
 
-    /**
-     * The picture for a product, width x height. In order of preference:
-     * 1. the image the administrator uploaded for this product (ProductImageStore);
-     * 2. a photo bundled with the app at /images/products/&lt;productId&gt;.jpg (or .png);
-     * 3. the drawing matching the product name, or a generic grocery bag.
-     * Photos are cropped to fill the area without stretching.
-     */
     public static Node productImage(Product product, ProductImageStore uploads, double width, double height) {
-        // java.nio.file.Path is written in full: "Path" in this class is the JavaFX shape used by the drawings.
         Optional<java.nio.file.Path> uploaded = uploads.resolve(product.getImagePath());
         if (uploaded.isPresent()) {
             Image photo = new Image(uploaded.get().toUri().toString(), width * 2, 0, true, true);
@@ -91,30 +75,25 @@ public final class ProduceArt {
         return withoutUpload(product.getProductId(), product.getName(), width, height);
     }
 
-    /** What a product shows when it has no uploaded image: its bundled photo, or else its drawing. */
     public static Node withoutUpload(String productId, String productName, double width, double height) {
         for (String ext : new String[] {".jpg", ".png"}) {
             try (InputStream in = ProduceArt.class.getResourceAsStream("/images/products/" + productId.trim().toUpperCase() + ext)) {
                 if (in != null) return coverPhoto(new Image(in), width, height);
             } catch (java.io.IOException ignored) {
-                // unreadable photo: fall back to the drawing
             }
         }
         return drawing(productName, height);
     }
 
-    /** Preview of an image file chosen in the product dialog; null if the file is not a readable image. */
     public static Node preview(java.nio.file.Path file, double width, double height) {
         Image photo = new Image(file.toUri().toString(), width * 2, 0, true, true);
         return photo.isError() ? null : coverPhoto(photo, width, height);
     }
 
-    /** The drawing for a product name, sized to leave some breathing room in larger areas. */
     public static Pane drawing(String productName, double height) {
         return sized(drawingFor(productName), height >= 60 ? height - 24 : height);
     }
 
-    /** Crops the centre of the photo to the target aspect ratio ("cover"), with rounded corners. */
     private static ImageView coverPhoto(Image photo, double width, double height) {
         double targetRatio = width / height;
         double w = photo.getWidth(), h = photo.getHeight();
@@ -133,7 +112,6 @@ public final class ProduceArt {
         return view;
     }
 
-    /** First drawing whose keyword appears in the name; a grocery bag when nothing matches. */
     public static Group drawingFor(String productName) {
         String name = productName.toLowerCase(Locale.ROOT);
         for (Map.Entry<String, Supplier<Group>> entry : BY_KEYWORD.entrySet()) {
@@ -142,7 +120,6 @@ public final class ProduceArt {
         return groceryBag();
     }
 
-    /** Wraps a 100x100 drawing in a fixed-size box. */
     public static Pane sized(Group art, double size) {
         art.getTransforms().add(new Scale(size / 100, size / 100, 0, 0));
         Pane box = new Pane(art);
@@ -151,8 +128,6 @@ public final class ProduceArt {
         box.setMaxSize(size, size);
         return box;
     }
-
-    // ---------------- Vegetables ----------------
 
     public static Group carrot() {
         return new Group(
@@ -215,8 +190,6 @@ public final class ProduceArt {
                 dot(46, 30, 5, "#66BB6A"), dot(30, 42, 4, "#66BB6A"), dot(66, 42, 4, "#66BB6A"));
     }
 
-    // ---------------- Fruits ----------------
-
     public static Group apple() {
         Shape body = Shape.union(new Circle(40, 60, 26), new Circle(60, 60, 26));
         body.setFill(Color.web("#E53935"));
@@ -233,7 +206,6 @@ public final class ProduceArt {
     }
 
     public static Group papaya() {
-        // Drawn upright, then tilted as a whole.
         Group cut = new Group(
                 ellipse(50, 52, 26, 40, "#9CCC65"),
                 ellipse(50, 52, 21, 35, "#FF7043"),
@@ -274,8 +246,6 @@ public final class ProduceArt {
                 rotated(ellipse(38, 46, 7, 11, "#FFFFFF", 0.3), 30),
                 dot(50, 29, 3, "#6D4C41"), leaf(62, 26, 11, 5, -25));
     }
-
-    // ---------------- Dairy ----------------
 
     public static Group milk() {
         Rectangle body = rect(28, 42, 44, 52, 16, "#FFFFFF");
@@ -328,8 +298,6 @@ public final class ProduceArt {
                 text(36, 57, "MILK", 10, "#1565C0"), text(32, 67, "POWDER", 8, "#1E88E5"),
                 ellipse(50, 28, 24, 6, "#90CAF9"));
     }
-
-    // ---------------- Household ----------------
 
     public static Group sprayBottle() {
         return new Group(
@@ -399,7 +367,6 @@ public final class ProduceArt {
                 curve(34, 58, 38, 74, 50, 84, "#607D8B", 2));
     }
 
-    /** Fallback for products without a specific drawing. */
     public static Group groceryBag() {
         return new Group(
                 leaf(38, 24, 6, 16, -20), leaf(54, 20, 6, 17, 12), leaf(66, 28, 5, 13, 35),
@@ -407,8 +374,6 @@ public final class ProduceArt {
                 rect(24, 34, 52, 8, 0, "#B08A52"),
                 circle(50, 66, 9, "#FFFFFF", 0.35), leaf(50, 66, 3, 6, 30));
     }
-
-    // ---------------- drawing helpers ----------------
 
     private static Ellipse leaf(double x, double y, double rx, double ry, double rotate) {
         return rotated(ellipse(x, y, rx, ry, "#43A047"), rotate);
@@ -457,7 +422,6 @@ public final class ProduceArt {
 
     private static Circle dot(double x, double y, double r, String color) { return circle(x, y, r, color); }
 
-    /** A soap bubble: light-blue outline, visible on both white cards and the green login panel. */
     private static Circle ring(double x, double y, double r) {
         Circle c = new Circle(x, y, r);
         c.setFill(Color.web("#E1F5FE", 0.35));
@@ -474,7 +438,6 @@ public final class ProduceArt {
         return line;
     }
 
-    /** A thick quadratic curve, e.g. a bean pod or a stripe on an onion. */
     private static Path curve(double x1, double y1, double cx, double cy, double x2, double y2, String color, double width) {
         Path p = new Path(new MoveTo(x1, y1), new QuadCurveTo(cx, cy, x2, y2));
         p.setStroke(Color.web(color));

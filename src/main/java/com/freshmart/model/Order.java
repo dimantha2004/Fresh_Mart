@@ -8,11 +8,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
-/**
- * A delivery order. It can only be created by {@link OrderBuilder}, which validates the order rules
- * first. An Order owns its OrderItems (composition). Its lifecycle is delegated to an
- * {@link OrderState} (State pattern), so an order can never jump to an invalid status.
- */
 public class Order implements Identifiable, Serializable {
     private static final long serialVersionUID = 2L;
 
@@ -25,7 +20,6 @@ public class Order implements Identifiable, Serializable {
     private final Bill bill;
     private OrderState state;
 
-    /** Package-private: only OrderBuilder may call this. */
     Order(String orderId, String customerNic, List<OrderItem> items, LocalDateTime orderDate,
           LocalDate deliveryDate, DeliverySlot deliverySlot, Bill bill, OrderState initialState) {
         this.orderId = orderId;
@@ -38,21 +32,18 @@ public class Order implements Identifiable, Serializable {
         this.state = initialState;
     }
 
-    /** Rebuilds a saved order. Used by the storage layer only; new orders come from OrderBuilder. */
+    /** Rebuilds a saved order. */
     public static Order restore(String orderId, String customerNic, List<OrderItem> items, LocalDateTime orderDate,
                                 LocalDate deliveryDate, DeliverySlot deliverySlot, Bill bill, OrderState state) {
         return new Order(orderId, customerNic, items, orderDate, deliveryDate, deliverySlot, bill, state);
     }
 
-    /** Moves to the next stage; the current state throws if there is none. */
     public void advance() { state = state.next(); }
 
-    /** Cancels the order; the current state throws if cancellation is no longer allowed. */
     public void cancel() { state = state.cancel(); }
 
     public boolean canCancel() { return state.canCancel(); }
 
-    /** True until the order is delivered or cancelled. */
     public boolean isActive() { return state.nextStatus().isPresent(); }
 
     public OrderState getState() { return state; }

@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/** Customer registration and account maintenance, including NIC and email uniqueness. */
 public class CustomerService {
     private final Database db;
 
@@ -17,7 +16,6 @@ public class CustomerService {
 
     public Customer register(String nic, String fullName, String contactNumber, String deliveryAddress,
                              String email, String password) {
-        // The constructor validates every field format; uniqueness needs the other customers, so it is checked here.
         Customer customer = new Customer(nic, fullName, contactNumber, deliveryAddress, email, password);
         if (db.data().customers().exists(customer.getNic())) {
             throw new ValidationException("A customer with NIC " + customer.getNic() + " is already registered.");
@@ -30,7 +28,6 @@ public class CustomerService {
         return customer;
     }
 
-    /** Updates the editable details. Everything is validated before anything changes, so no partial updates. */
     public void updateProfile(Customer customer, String fullName, String contactNumber, String deliveryAddress, String email) {
         String name = Validator.fullName(fullName);
         String phone = Validator.phone(contactNumber);
@@ -63,15 +60,10 @@ public class CustomerService {
 
     public int count() { return db.data().customers().count(); }
 
-    /**
-     * The repository's object for this customer. It differs from the logged-in one after a failed
-     * save, because the data is then reloaded.
-     */
     private Customer stored(Customer customer) {
         return db.data().customers().findById(customer.getNic()).orElseThrow();
     }
 
-    /** O(1) uniqueness check through the email -> NIC HashMap index. */
     private void ensureEmailAvailable(String email, String ownerNic) {
         String existingNic = db.data().customerNicByEmail().get(email);
         if (existingNic != null && !Objects.equals(existingNic, ownerNic)) {

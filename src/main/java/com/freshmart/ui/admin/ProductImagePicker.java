@@ -19,11 +19,6 @@ import java.io.File;
 import java.io.UncheckedIOException;
 import java.nio.file.Path;
 
-/**
- * The "Product image" part of the add/edit product dialog: a preview, a button to choose a JPG/PNG
- * file and a button to remove the uploaded image. Nothing is copied until {@link #apply} is called
- * after the product itself has been saved.
- */
 class ProductImagePicker extends HBox {
     private static final double W = 160, H = 96;
 
@@ -35,8 +30,8 @@ class ProductImagePicker extends HBox {
     private final Button remove = new Button("Remove image");
     private final Label message = Ui.label("JPG, JFIF or PNG, up to 5 MB. Optional: without one, a matching picture is shown.", "muted", "small");
 
-    private Path chosen;             // new file picked in this dialog
-    private boolean removeRequested; // the current uploaded image should be deleted on save
+    private Path chosen;
+    private boolean removeRequested;
 
     ProductImagePicker(Product existing, ProductImageStore store, ObservableStringValue idText, ObservableStringValue nameText) {
         super(14);
@@ -61,7 +56,6 @@ class ProductImagePicker extends HBox {
         VBox controls = new VBox(8, Ui.row(8, choose, remove), message);
         getChildren().addAll(preview, controls);
 
-        // Drawings depend on the name/ID, so keep the preview in step while the admin types.
         nameText.addListener((o, a, b) -> refresh());
         idText.addListener((o, a, b) -> refresh());
         refresh();
@@ -86,8 +80,8 @@ class ProductImagePicker extends HBox {
     }
 
     private void removeImage() {
-        if (chosen != null) chosen = null;     // undo a selection made in this dialog
-        else removeRequested = true;           // delete the saved upload when the product is saved
+        if (chosen != null) chosen = null;
+        else removeRequested = true;
         showMessage("The image will be removed when you save.", false);
         refresh();
     }
@@ -115,7 +109,6 @@ class ProductImagePicker extends HBox {
         message.getStyleClass().setAll("label", error ? "error-text" : "muted", "small");
     }
 
-    /** Called after the product is saved: stores the chosen image or removes the current one. */
     void apply(ProductService products, String productId) {
         if (chosen != null) products.setImage(productId, chosen);
         else if (removeRequested) products.removeImage(productId);
