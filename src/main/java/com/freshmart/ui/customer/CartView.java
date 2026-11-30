@@ -63,13 +63,18 @@ public class CartView extends VBox {
     }
 
     private VBox cartSection() {
+        // ID and category sit under the name, so the money columns can keep their full width.
+        var price = Ui.<Line>column("Unit Price", l -> Money.format(l.product().getUnitPrice()), 105);
+        var units = Ui.<Line>column("Qty", l -> String.valueOf(l.quantity()), 45);
+        var subtotal = Ui.<Line>column("Subtotal", l -> Money.format(OrderItem.of(l.product(), l.quantity()).subtotal()), 115);
+        price.setMinWidth(105);
+        units.setMinWidth(40);
+        subtotal.setMinWidth(115);
         table.getColumns().addAll(List.of(
-                Ui.column("ID", l -> l.product().getProductId(), 60),
-                Ui.column("Product", l -> l.product().getName(), 190),
-                Ui.column("Category", l -> l.product().getCategory().toString(), 140),
-                Ui.column("Unit Price", l -> Money.format(l.product().getUnitPrice()), 100),
-                Ui.column("Qty", l -> String.valueOf(l.quantity()), 45),
-                Ui.column("Subtotal", l -> Money.format(OrderItem.of(l.product(), l.quantity()).subtotal()), 110)));
+                Ui.column("Product", l -> l.product().getName() + "\n" + l.product().getProductId() + "  |  "
+                        + l.product().getCategory(), 235),
+                price, units, subtotal));
+        table.setFixedCellSize(52); // room for the two lines
         table.getSelectionModel().selectedItemProperty().addListener((o, a, line) -> {
             if (line != null) quantity.getValueFactory().setValue(line.quantity());
         });

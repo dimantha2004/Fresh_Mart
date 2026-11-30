@@ -89,9 +89,12 @@ public class InventoryView extends VBox {
                 + StockStatus.LOW_STOCK_THRESHOLD + " = Low Stock, above that = In Stock. A status you set lasts until you edit the quantity or an order takes stock.", "muted", "small");
         hint.setWrapText(true);
         hint.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
+        selectedLabel.setWrapText(true);
+        selectedLabel.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE); // otherwise the quantity line is cut off
         VBox side = Ui.card(Ui.label("Update stock", "section-title"), selectedLabel,
                 Ui.label("NEW QUANTITY", "field-label"), quantity, update,
                 Ui.label("STOCK STATUS", "field-label"), newStatus, updateStatus, hint);
+        side.setSpacing(8); // leaves room for the two-line product label without scrolling the page
         side.setPrefWidth(270);
         side.setMinWidth(250);
         side.setMaxHeight(VBox.USE_PREF_SIZE);
@@ -142,7 +145,6 @@ public class InventoryView extends VBox {
         if (p == null) return;
         newStatus.setValue(p.getStockStatus());
         selectedLabel.setText(p.getProductId() + "  " + p.getName() + "\nCurrently " + p.getStockQuantity() + " units (" + p.getStockStatus() + ")");
-        selectedLabel.setWrapText(true);
         quantity.getValueFactory().setValue(p.getStockQuantity());
     }
 

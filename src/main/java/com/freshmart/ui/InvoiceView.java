@@ -73,6 +73,7 @@ public class InvoiceView extends VBox {
     private static Label wrapping(String text) {
         Label label = new Label(text);
         label.setWrapText(true);
+        label.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE); // keep every wrapped line visible
         return label;
     }
 

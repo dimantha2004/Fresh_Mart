@@ -29,6 +29,8 @@ public class RegisterController {
 
     @FXML
     private void onRegister() {
+        errorLabel.setVisible(false); // an error from an earlier attempt must not stay behind the success message
+        errorLabel.setManaged(false);
         try {
             if (!passwordField.getText().equals(confirmField.getText())) {
                 throw new ValidationException("The two passwords do not match.");
