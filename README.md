@@ -53,25 +53,7 @@ After `create-admin.sql`: administrator `admin` / `Admin@123`.
 mvn test
 ```
 107 JUnit tests. The four in `MySqlStorageTest` use the database `freshmart_test`, which they **drop and recreate**.
-They are skipped if MySQL cannot be reached. Test cases and results: `docs/TEST_CASES.md` (in the submission ZIP).
-
-`docs/report/figures/make_flowchart.py` draws the flowchart (needs Python with Pillow).
-
-## UML class diagrams
-
-`docs/uml/*.template.puml` contain the diagrams with an `SID_` placeholder in front of every class name.
-To render them with your student ID (uses the PlantUML jar from the local Maven repository):
-```
-powershell -ExecutionPolicy Bypass -File docs\uml\render.ps1 -StudentId K1234567
-```
-
-## Documentation
-
-The `docs/` folder is in the submission ZIP, not in the Git repository.
-
-* `docs/TEST_CASES.md` - test cases and results
-* `docs/AI_USE_RECORD.md` - record of AI assistance
-* `docs/uml/` - class diagrams (`powershell -ExecutionPolicy Bypass -File docs\uml\render.ps1 -StudentId K2703177`)
+They are skipped if MySQL cannot be reached. 
 
 ## Project layout
 
