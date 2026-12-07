@@ -71,7 +71,7 @@ The `docs/` folder is in the submission ZIP, not in the Git repository.
 
 * `docs/TEST_CASES.md` - test cases and results
 * `docs/AI_USE_RECORD.md` - record of AI assistance
-* `docs/uml/` - class diagrams (`powershell -ExecutionPolicy Bypass -File docs\uml\render.ps1 -StudentId 00358842`)
+* `docs/uml/` - class diagrams (`powershell -ExecutionPolicy Bypass -File docs\uml\render.ps1 -StudentId K2703177`)
 
 ## Project layout
 
